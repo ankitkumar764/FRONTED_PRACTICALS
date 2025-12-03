@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="para">0</p>
+    <button id="plus">PLUS</button>
+    <button id="minus">MINU</button>
+
+
+
+    <script>
+        let para = document.querySelector("#para");
+        let plus = document.querySelector("#plus");
+        let minus = document.querySelector("#minus");
+        let num=0;
+        plus.addEventListener("click",add);
+        minus.addEventListener("click",sub);
+        function add(){
+            num++;
+            para.textContent=num;
+            localStorage.setItem("number",num);
+        }
+        function sub(){
+            num--;
+            para.textContent=num;
+             localStorage.setItem("number",num);
+        }
+        function onload(){
+            let savedNumber=localStorage.getItem("number");
+            if(savedNumber!=null){
+                num=Number (savedNumber);
+                para.textContent=num;
+            }
+        }
+        onload();
+
+    </script>
+</body>
+</html>
